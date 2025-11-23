@@ -1,0 +1,361 @@
+/* นำเข้าฟอนต์ (ถ้าไม่ได้ใส่ใน HTML ให้ใส่บรรทัดนี้บนสุด) */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600&display=swap");
+
+/* ตั้งค่าตัวแปรสีธีมหรูหรา (Dark & Gold) */
+:root {
+  --bg-dark: #0f172a;
+  --bg-card: rgba(30, 41, 59, 0.7);
+  --gold-primary: #d4af37;
+  --gold-gradient: linear-gradient(
+    135deg,
+    #bf953f,
+    #fcf6ba,
+    #b38728,
+    #fbf5b7,
+    #aa771c
+  );
+  --gold-text: linear-gradient(to right, #bf953f, #fcf6ba, #b38728);
+  --text-light: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-gold: 1px solid rgba(212, 175, 55, 0.3);
+  --shadow-glow: 0 0 20px rgba(212, 175, 55, 0.15);
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Manrope", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  /* พื้นหลังสีเข้ม ไล่เฉดลึก */
+  background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 100%);
+  background-attachment: fixed;
+  color: var(--text-light);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  letter-spacing: 0.02em;
+}
+
+/* คอนเทนเนอร์หลัก */
+.app-container {
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 40px;
+  animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 50px;
+  /* เทคนิคทำตัวหนังสือสีทอง Metallic */
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+}
+
+/* ส่วนฟอร์ม (Card) */
+.student-form {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 40px;
+  border-radius: 16px;
+  border: var(--border-gold);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  margin-bottom: 40px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.student-form:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-glow), 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  border-color: rgba(212, 175, 55, 0.6);
+}
+
+.form-title {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--text-light);
+  font-style: italic;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+.input-group {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* Input Fields */
+input {
+  padding: 14px 20px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 300;
+}
+
+input:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+  background: rgba(15, 23, 42, 0.9);
+}
+
+input[name="fullname"] {
+  flex: 2;
+}
+input[name="major"] {
+  flex: 1;
+}
+input[name="year"] {
+  width: 100px;
+  text-align: center;
+}
+
+/* ปุ่มกด (Buttons) */
+button {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ปุ่มหลัก (สีทอง) */
+.btn-add,
+.btn-save {
+  background: var(--gold-gradient);
+  color: #3f2e00; /* สีน้ำตาลเข้มบนพื้นทอง */
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  background-size: 200% auto;
+}
+
+.btn-add:hover,
+.btn-save:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn-cancel {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-muted);
+}
+
+.btn-cancel:hover {
+  border-color: var(--text-light);
+  color: var(--text-light);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* รายการนักเรียน (List) */
+.student-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.student-item {
+  background: rgba(30, 41, 59, 0.4);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* แถบสีทองด้านซ้าย */
+.student-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  height: 70%;
+  width: 3px;
+  background: var(--gold-gradient);
+  border-radius: 0 4px 4px 0;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.student-item:hover {
+  transform: translateX(5px);
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.student-item:hover::before {
+  opacity: 1;
+  height: 100%;
+  top: 0;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.student-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--text-light);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.student-detail {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 15px;
+}
+
+.student-detail span {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ปุ่ม Action เล็กๆ */
+.item-actions button {
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  margin-left: 10px;
+  border-radius: 4px;
+}
+
+.btn-edit {
+  background: transparent;
+  color: #bf953f;
+  border: 1px solid #bf953f;
+  box-shadow: none;
+}
+
+.btn-edit:hover {
+  background: #bf953f;
+  color: #1e293b;
+  box-shadow: 0 0 15px rgba(191, 149, 63, 0.4);
+}
+
+.btn-delete {
+  background: transparent;
+  color: #ef4444; /* แดง */
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  box-shadow: none;
+}
+
+.btn-delete:hover {
+  background: #ef4444;
+  color: white;
+  border-color: #ef4444;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .app-container {
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  input[name="fullname"],
+  input[name="major"],
+  input[name="year"] {
+    width: 100%;
+  }
+
+  .student-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .item-actions {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+/* ... (โค้ดเดิม) ... */
+
+/* เพิ่มส่วนนี้ต่อท้ายสุดครับ */
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-style: italic;
+  margin-top: 40px;
+  padding: 30px;
+  border: 1px dashed rgba(212, 175, 55, 0.3); /* เส้นประสีทองจางๆ */
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.3);
+  letter-spacing: 1px;
+}
